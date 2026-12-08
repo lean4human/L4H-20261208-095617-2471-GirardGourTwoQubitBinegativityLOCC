@@ -24,6 +24,30 @@
           "value": "在确定性 LOCC 下不增加是双负性成为二量子比特纠缠度量的必要条件。此问检验局部测量与经典通信能否使双负性增加。"
         }
       },
+      "review": {
+        "boundary_cases": "All density matrix ranks are permitted. The inequality includes equality. Each Kraus family is required to be complete, and the protocol discards outcomes.",
+        "correspondence": {
+          "conclusion": "The original question asks whether binegativity is non-increasing. The Lean proposition quantifies the same inequality over the specified subclass, whose counterexample refutes the original universal LOCC claim.",
+          "correspondence": "The two trace coefficients, subsystem indices, quantifiers over states and direction of the inequality agree with the source. The manuscript states the channel restriction and the implication it licenses explicitly.",
+          "definitions": "Two-qubit states are trace-one positive semidefinite complex matrices. The binegativity uses the negative part after Bob's partial transpose and the negative part after transposing that first negative part on Bob again.",
+          "hypotheses": "The source ranges over all deterministic LOCC channels with two-qubit input and output. The Lean restriction uses finite Alice instruments followed by conditional Bob channels, with local completeness on both sides.",
+          "reviewer": "site-review-f3n6_IMto0nCBS8sfUubhtGCQwgdxj_t17DN0usccQ0",
+          "scope": "Deterministic LOCC clause on p. 1, with an explicitly restricted finite one-way Lean target that suffices for a refutation.",
+          "source_statement": "Mark W. Girard and Gilad Gour, The binegativity of two qubits, arXiv:1701.02724v3, revised 10 February 2017. Page 1, Eq. (1) and the following conjectured inequality, LOCC clause."
+        },
+        "dependencies": "The target imports Mathlib. The cited refutation is fixed at TrureTuring 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "domains": "Complex operators over a fixed product basis of two qubits. Finite two-level local Kraus protocols in the Lean target.",
+        "evidence": {
+          "audit_sha256": "6f1b1a60e9136d1591238354a476a2a274894f4a5610d7fc304fbe08266076c0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "18d6bdf8de9bcd73af3b067d60e0ae7d155218e0e0172a49c3f2aacb46e5d44b"
+        },
+        "nonvacuity": "The identity channel is in the model. The pinned counterexample constructs complete families and a trace-one state, then proves a strict increase.",
+        "preparer": "site-publication-8f3713578788d9e720b355a1c710ed7349336f51",
+        "reviewer": "site-review-f3n6_IMto0nCBS8sfUubhtGCQwgdxj_t17DN0usccQ0",
+        "source_sha256": "f1809a499b10047dc5605fb8d555bb4c4ed8449952e33a1868c541850203ff4b",
+        "target_digest": "bd015fdc056db9251f10172532aecee1dc6a01e93e147047c5571516623c26fb"
+      },
       "source": {
         "authors": [
           "Mark W. Girard",
@@ -35,7 +59,7 @@
         "revision": "8f3713578788d9e720b355a1c710ed7349336f51",
         "sha256": "f1809a499b10047dc5605fb8d555bb4c4ed8449952e33a1868c541850203ff4b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bd015fdc056db9251f10172532aecee1dc6a01e93e147047c5571516623c26fb"
     }
   }
