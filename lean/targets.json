@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-095617-2471-GirardGourTwoQubitBinegativityLOCC",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\sigma$ be any two-qubit density operator on $\\mathbb C^2\\otimes\\mathbb C^2$. Write $\\Gamma$ for partial transpose on Bob's qubit and $X_-$ for the positive semidefinite negative part of a Hermitian $X$, so $X=X_+-X_-$ with $X_+X_-=0$. Define the binegativity by\n\n$$\nN_2(\\sigma)=\\operatorname{Tr}\\bigl[(\\sigma^\\Gamma)_-\\bigr]+2\\operatorname{Tr}\\bigl[\\bigl(((\\sigma^\\Gamma)_-)^\\Gamma\\bigr)_-\\bigr].\n$$\n\nGirard and Gour conjecture on page 1 that for every such $\\sigma$ and every deterministic channel $\\mathcal E$ implemented by local operations and classical communication (LOCC) with one output qubit for each party,\n$$\nN_2(\\mathcal E(\\sigma))\\le N_2(\\sigma).\n$$\n\nThe Lean proposition asserts this inequality for all two-qubit density operators and all finite one-way channels from Alice to Bob of the form below. Every channel so specified is a deterministic LOCC channel with two-qubit output. Hence the general LOCC conjecture implies the Lean proposition, and a counterexample to the Lean proposition refutes the original LOCC conjecture.",
+          "title": "Girard–Gour conjecture on two-qubit binegativity under LOCC",
+          "value": "Non-increase under deterministic LOCC is necessary for the binegativity to serve as an entanglement measure on two-qubit states. The question tests it under local measurements with classical communication."
+        },
+        "zh": {
+          "statement": "设 $\\sigma$ 为 $\\mathbb C^2\\otimes\\mathbb C^2$ 上任意二量子比特密度算符。记 $\\Gamma$ 为对 Bob 的量子比特作部分转置，$X_-$ 为厄米算符 $X$ 的半正定负部，满足 $X=X_+-X_-$ 且 $X_+X_-=0$。双负性定义为\n\n$$\nN_2(\\sigma)=\\operatorname{Tr}\\bigl[(\\sigma^\\Gamma)_-\\bigr]+2\\operatorname{Tr}\\bigl[\\bigl(((\\sigma^\\Gamma)_-)^\\Gamma\\bigr)_-\\bigr].\n$$\n\nGirard 与 Gour 在第 1 页猜想，对每个这样的 $\\sigma$ 以及任意经局部操作与经典通信（LOCC）实现的确定性通道 $\\mathcal E$，只要输出仍为双方各一个量子比特，就有\n$$\nN_2(\\mathcal E(\\sigma))\\le N_2(\\sigma).\n$$\n\nLean 命题对任意二量子比特密度算符和下述从 Alice 到 Bob 的有限单向通道断言此不等式。下述各通道均为输出二量子比特的确定性 LOCC 通道。因此一般 LOCC 猜想蕴含 Lean 命题，而 Lean 命题的反例可以否证原 LOCC 猜想。",
+          "title": "Girard–Gour 二量子比特双负性在 LOCC 下的单调性猜想",
+          "value": "在确定性 LOCC 下不增加是双负性成为二量子比特纠缠度量的必要条件。此问检验局部测量与经典通信能否使双负性增加。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mark W. Girard",
+          "Gilad Gour"
+        ],
+        "locator": "arXiv:1701.02724v3, p. 1, right column, equation (1) and the following paragraph beginning “where”, with the displayed inequality and its continuation “for any LOCC (or PPT) channel … that outputs states of two qubits.” LOCC clause.",
+        "path": "README.md",
+        "prior_credit": "Girard and Gour proposed the LOCC monotonicity conjecture. Sazim and Awasthi restated it and supplied evidence from selected noise channels. At TrureTuring revision 319003fd4fb142c40fd66dcc33ac1295944461b1, TwoQubitBinegativityMonotonicityRefutation.result proves the negation of the finite one-way restriction by a deterministic counterexample. The same counterexample belongs to the original class of deterministic LOCC channels.",
+        "revision": "8f3713578788d9e720b355a1c710ed7349336f51",
+        "sha256": "f1809a499b10047dc5605fb8d555bb4c4ed8449952e33a1868c541850203ff4b"
+      },
+      "state": "preparing",
+      "target_digest": "bd015fdc056db9251f10172532aecee1dc6a01e93e147047c5571516623c26fb"
+    }
+  }
 }
