@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Pure, separable and rank-deficient density operators are included.",
+      "clause": "density_and_dimensions",
+      "conclusion": "Input and output are operators on the same two-qubit space.",
+      "definitions": "The row and column index type Fin 2 × Fin 2 is the product basis of the two qubits.",
+      "dependencies": "Mathlib Matrix.PosSemidef and Matrix.trace.",
+      "hypotheses": "Positive semidefiniteness and complex trace one give precisely the density condition.",
+      "nonvacuity": "The fixed counterexample supplies a positive semidefinite trace-one input.",
+      "quantifiers": "Every input state is quantified, with arbitrary complex entries and with no rank or entanglement restriction.",
+      "scope_and_credit": "The dimensions and state quantifier are those of Girard and Gour, p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive semidefinite partial transpose has zero negative part and yields zero for both terms.",
+      "clause": "partial_transpose_and_binegativity",
+      "conclusion": "The first negative part is separately traced, then transposed on Bob again before taking the second negative part, whose trace has coefficient two.",
+      "definitions": "The entry formula σ_(i,l),(k,j) transposes Bob's indices. CFC negative part takes the positive semidefinite magnitude of the negative spectrum.",
+      "dependencies": "Mathlib matrix order, Hermitian functional calculus and CFC negative part.",
+      "hypotheses": "Partial transpose preserves Hermiticity and both negative parts have real trace.",
+      "nonvacuity": "The verified example evaluates the two nested negative-part expressions on states with nonzero binegativity.",
+      "quantifiers": "The same function evaluates the input and the output.",
+      "scope_and_credit": "This is Girard and Gour's Eq. (1) with their normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Completeness rules out empty outcome and conditional families, and allows zero Kraus operators within a complete family.",
+      "clause": "finite_one_way_deterministic_locc",
+      "conclusion": "The Kraus sum defines a completely positive trace-preserving channel implemented by local operations and one-way classical communication.",
+      "definitions": "Alice applies the instrument indexed by i and communicates i. Bob applies the channel indexed by i and the final classical record is discarded.",
+      "dependencies": "Mathlib finite sums, matrix conjugate transpose and Kronecker product.",
+      "hypotheses": "Alice's completeness and each conditional Bob completeness equality imply that the product Kraus family sums to identity in the adjoint-times-operator order.",
+      "nonvacuity": "The identity channel qualifies. The fixed witness uses an Alice filter and a conditional Bob reset.",
+      "quantifiers": "For each E, finite Alice outcomes and finite Bob Kraus families depending on the Alice outcome witness the protocol. The Kraus formula holds on every input matrix.",
+      "scope_and_credit": "The frozen manuscript explicitly restricts the Lean positive proposition to these finite Alice-to-Bob protocols. Each lies in the source LOCC class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed by the source inequality and holds for the identity channel. The counterexample has strict increase.",
+      "clause": "inequality_and_counterexample_direction",
+      "conclusion": "The all-LOCC conjecture implies the Lean target. A verified strict increase for a channel in this subclass refutes the all-LOCC conjecture.",
+      "definitions": "E σ is the unconditional output after summation over both sets of Kraus operators.",
+      "dependencies": "TrureTuring 319003fd4fb142c40fd66dcc33ac1295944461b1, TwoQubitBinegativityMonotonicityRefutation.result. The frozen target is definitionally equal to its claim.",
+      "hypotheses": "The local completeness conditions provide deterministic channels with two-qubit output, and the input satisfies the density condition.",
+      "nonvacuity": "The pinned result proves the negation using a trace-one positive semidefinite state and explicit complete Kraus families.",
+      "quantifiers": "The inequality is universal over the previously quantified density operator and every E satisfying the protocol predicate.",
+      "scope_and_credit": "Girard and Gour posed the conjecture in the fixed v3 source. Sazim and Awasthi restated it and studied selected noise channels. The fixed TrureTuring declaration supplies the formal counterexample.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "18d6bdf8de9bcd73af3b067d60e0ae7d155218e0e0172a49c3f2aacb46e5d44b",
+  "repository": "lean4human/L4H-20261208-095617-2471-GirardGourTwoQubitBinegativityLOCC",
+  "reviewer_operation": "site-review-f3n6_IMto0nCBS8sfUubhtGCQwgdxj_t17DN0usccQ0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "In arXiv:1701.02724v3 the authors pose the universal deterministic LOCC inequality on p. 1 after Eq. (1), explicitly recording the absence of a valid proof in that version. The fixed manuscript and both publication languages preserve this statement and present the finite Alice-to-Bob restriction as the Lean target. Completeness gives Σᵢⱼ (Aᵢ ⊗ Bᵢⱼ)†(Aᵢ ⊗ Bᵢⱼ) = I₂ ⊗ I₂, while the stated local protocol implements the Kraus map with classical communication. Thus every Lean-admissible channel lies in the original class and a counterexample to the restriction settles the original question in the negative. The PPT clause, average monotonicity question, and static bounds at fixed concurrence or negativity have distinct statements. The frozen target is definitionally equal to the claim in the cited TrureTuring commit, whose result constructs the counterexample.",
+  "source_digest": "f1809a499b10047dc5605fb8d555bb4c4ed8449952e33a1868c541850203ff4b",
+  "target_id": "proposition"
+}
